@@ -11,17 +11,17 @@ docker exec -it <container-id> bash
 
 3. start MoveIt on the terminal in step 2:
 ```
-ros2 launch ccbts_bringup ur_moveit.launch.py ur_type:=ur3e robot_ip:=192.168.0.4 launch_rviz:=true reverse_ip:=<your IP address>
+ros2 launch ccbts_bringup ccbts_moveit.launch.py ur_type:=ur3e robot_ip:=192.168.0.4 launch_rviz:=true reverse_ip:=<your IP address>
 ```
 
 ### on WSL
 2. start MoveIt on another terminal:
 ```
-ros2 launch ccbts_bringup ur_moveit.launch.py ur_type:=ur3e robot_ip:=192.168.0.4 launch_rviz:=true reverse_ip:=<your IP address>
+ros2 launch ccbts_bringup ccbts_moveit.launch.py ur_type:=ur3e robot_ip:=192.168.0.4 launch_rviz:=true reverse_ip:=<your IP address>
 ```
 
 ### For fake hardware:
 To launch moveit on fake hardware (simulated robot):
 ```
-ros2 launch ccbts_bringup ur_moveit.launch.py ur_type:=ur3e robot_ip:="xxx.xxx" use_fake_hardware:=true launch_rviz:=true
+ros2 launch ccbts_bringup ccbts_moveit.launch.py ur_type:=ur3e robot_ip:="xxx.xxx" use_fake_hardware:=true launch_rviz:=true
 ```
