@@ -1,8 +1,8 @@
 This repository consists of guidelines to setup ROS2 and Webots with a UR3e simulation environment. 
 
-* [Installation Guide](https://github.com/ccbts/084_ccbts_utils/wiki/Installation-Guide)
+* [Installation Guide](https://github.com/ccbts/084_ccbts_utils/wiki/Installation-Guide2)
     * [System Requirements](https://github.com/ccbts/084_ccbts_utils/wiki/System-Requirementshttps://github.com/ccbts/084_ccbts_utils/wiki/System-Requirements)
-    * [Installation Guide - Ubuntu & MacOS](https://github.com/ccbts/084_ccbts_utils/wiki/Installation-Guide-Ubuntu-and-MacOS)
+    * [Installation Guide - Ubuntu & MacOS](https://github.com/ccbts/084_ccbts_utils/wiki/Installation2-Guide-Ubuntu-and-MacOS)
     * [Installation Guide - WSL](https://github.com/ccbts/084_ccbts_utils/wiki/Installation-Guide-WSL)
     * [Troubleshooting](https://github.com/ccbts/084_ccbts_utils/wiki/Troubleshooting)
 
