@@ -22,8 +22,8 @@ After completing this section, you are able to run ROS2 and Webots in a docker c
     ```
 
 1) Start the XServer:
-* For Ubuntu: `xhost +local:*` or `xhost +local:docker` (for docker) on Terminal
-* For Mac: e.g. [XQuartz](https://www.xquartz.org/). To install and configure it, follow this [tutorial](https://affolter.net/running-a-docker-container-with-gui-on-mac-os/). 
+   * For Ubuntu: `xhost +local:*` or `xhost +local:docker` (for docker) on Terminal
+   * For Mac: e.g. [XQuartz](https://www.xquartz.org/). To install and configure it, follow this [tutorial](https://affolter.net/running-a-docker-container-with-gui-on-mac-os/). 
 
 1) Create a new workspace `cocobots_ws` and source `cocobots_ws/src` directory
     ```sh
