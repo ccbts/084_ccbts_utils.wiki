@@ -31,7 +31,7 @@ After completing this section, you are able to run ROS2 and Webots in a docker c
     ```
 1)  Clone this repository to `cocobots_ws/src/ccbts`
     ```sh
-    git clone https://github.com/alexandrosnic/ros2_webots_docker.git ~/cocobots_ws/src/ccbts
+    git clone https://github.com/ccbts/084_ccbts_utils.git ~/cocobots_ws/src/ccbts/docker
     ```
 1) Run provisioning script 
    ```sh
@@ -41,7 +41,7 @@ After completing this section, you are able to run ROS2 and Webots in a docker c
 1) Wait for the provisioning script to finish
 1) Acces the environment from any terminal window
     ```sh
-    docker exec -it mep3-devel bash
+    docker exec -it ccbts-devel bash
     ```
     Graphical applications started inside this terminal will use your existing Xorg session to display.
 
@@ -57,7 +57,7 @@ Remember to source everytime you open a new terminal.
 
 1) Install the required dependencies (OAK D Lite and UR drivers and COCOBOTS specific repos):
 ```
-./cocobots_ws/install_dependencies.sh 
+~/.setup/install_dependencies.sh 
 ```
 
 1) To use the real UR replace `{{SERVER_IP_REPLACE}}` of the file `ur_driver_ws/src/Universal_Robots_ROS2_Driver/ur_robot_driver/resources/ros_control.urscript`, with your host IP. If you don't know the host IP, check it with:
