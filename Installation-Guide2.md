@@ -1,0 +1,3 @@
+Please check the [system requirements](https://github.com/ccbts/084_ccbts_utils/wiki/System-Requirements) and follow the right installation guide for your system. Currently it is highly recommended to install on Ubuntu:
+* **[I. ROS2 Foxy - Webots on Ubuntu or Mac (with or without GPU)](https://github.com/ccbts/084_ccbts_utils/wiki/Installation2-Guide-Ubuntu-and-MacOS)** ; or
+* **[II. ROS2 Foxy - Webots on WSL (with or without GPU)](https://github.com/ccbts/084_ccbts_utils/wiki/Installation-Guide-WSL)**
