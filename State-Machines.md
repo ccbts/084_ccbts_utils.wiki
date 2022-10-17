@@ -14,6 +14,8 @@
     where object_ID and hole_ID refers to the IDs of the object or the hole respectively. For the IDs, check Rviz.
     Notice that for the case of a plate, then **place** two commands: the two holes on which the plate has to be aligned on (eg. place 11573_3 11573_2)
 
+    ![Pick and place](img/pick_place.gif)
+
 1) To start the **pick** state machine, run:
     ```
     python3 src/ccbts_ros2_api/low_level_executor_api/pick.py  11479
