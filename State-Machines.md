@@ -1,0 +1,34 @@
+
+1) To start the **low level executor** run:
+    ```
+    python3 src/ccbts_ros2_api/low_level_executor_api/low_level_executor.py
+    ```
+    Then you are able to run sequentially: 
+    ```
+    pick object_ID
+    ```
+    or 
+    ```
+    place hole_ID
+    ```
+    where object_ID and hole_ID refers to the IDs of the object or the hole respectively. For the IDs, check Rviz.
+    Notice that for the case of a plate, then **place** two commands: the two holes on which the plate has to be aligned on (eg. place 11573_3 11573_2)
+
+1) To start the **pick** state machine, run:
+    ```
+    python3 src/ccbts_ros2_api/low_level_executor_api/pick.py  11479
+    ```
+    Note that you give as arguments the object ID. 
+
+1) To start the **place** state machine, run:
+    ```
+    python3 src/ccbts_ros2_api/low_level_executor_api/place.py  11573_0
+    ```
+    Note that you give as arguments the ID of the board in which the hole belongs to, followed by the n. of the hole (each board has 4 holes). 
+
+1) To move the robot to a specific [x, y, z] coordinate:
+    ```
+    ros2 run pymoveit2 ex_pose_goal.py --ros-args -p position:="[0.18, 0.37, 0.3]" -p quat_xyzw:="[0.70710678, 0.70710678, 0.0, 0.0]" -p cartesian:=False
+    ```
+    where position stands for the [x, y, z] vector and quat_xyzw the quaternion vector
+

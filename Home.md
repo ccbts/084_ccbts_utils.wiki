@@ -10,7 +10,7 @@ This repository consists of guidelines to setup ROS2 and Webots with a UR3e simu
 
 * [Getting Started with the real UR](https://github.com/ccbts/084_ccbts_utils/wiki/Getting-Started-with-the-Real-UR)
     * [Fake Hardware Option](https://github.com/ccbts/084_ccbts_utils/wiki/Fake-Hardware)
-    * [without MoveIt](https://github.com/ccbts/084_ccbts_utils/wiki/without-MoveIt)
-    * [with MoveIt](https://github.com/ccbts/084_ccbts_utils/wiki/with-MoveIt)
+
+* [State Machines](https://github.com/ccbts/084_ccbts_utils/wiki/State-Machines)
 
 * [Docker Tips](https://github.com/ccbts/084_ccbts_utils/wiki/Docker-Tips)
