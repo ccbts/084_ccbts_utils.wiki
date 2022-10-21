@@ -6,6 +6,9 @@ There are currently two ways to manipulate the robot arm: Moveit and Joint Traje
 
 - With Joint Trajectory Controller we are able to control all the six joints of the robot arm. Manipulating a robot arm in the joint space however is a quite difficult task. For that reason it is not preferred against Moveit. It is possible though, to plan a trajectory using Moveit, and then execute it via the Joint Trajectory Controller.
 
+
+## Steps
+
 1) Make sure your laptop and the robot is connected to the same network. 
 
 1) Until the UR ROS2 drivers are upgraded to be fully compatible with workers, make sure you have replaced `{{SERVER_IP_REPLACE}}` of the file `ur_driver_ws/src/Universal_Robots_ROS2_Driver/ur_robot_driver/resources/ros_control.urscript` with `"<your host IP>"`.
@@ -22,7 +25,7 @@ There are currently two ways to manipulate the robot arm: Moveit and Joint Traje
     ```
     Make sure you replace the `<your IP address>` with your IP address.
 
-1) On the UR, run the external control program.
+1) On the UR, run the external control program. Make sure the external control program has the right IP and port address.
 
 1) To manipulate the robot arm with moveit, run:
     ```

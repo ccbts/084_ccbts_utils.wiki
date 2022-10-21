@@ -12,7 +12,16 @@
     place hole_ID
     ```
     where object_ID and hole_ID refers to the IDs of the object or the hole respectively. For the IDs, check Rviz.
-    Notice that for the case of a plate, then **place** two commands: the two holes on which the plate has to be aligned on (eg. place 11573_3 11573_2)
+    Notice that for the case of a plate, then **place** two commands, the two holes on which the plate has to be aligned on: eg. 
+    ```
+    place 11573_3 11573_2
+    ```
+    In case we want to place an object on top of another (second layer), just add `True` at the end:
+    ```
+    place 11573_3 True
+    or
+    place 11573_3 11573_2 True
+    ```
 
     ![Pick and place](img/pick_place.gif)
 
