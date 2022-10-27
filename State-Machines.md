@@ -1,7 +1,10 @@
 
-1) To start the **low level executor** run:
+1) To start the **low level executor** run the low_level_executor executable with -s for the Webots simulation or -r for the real robot:
     ```
-    python3 src/ccbts_ros2_api/low_level_executor_api/low_level_executor.py
+    # For simulation
+    python3 src/ccbts_ros2_api/low_level_executor_api/low_level_executor.py -s
+    # For the real robot
+    python3 src/ccbts_ros2_api/low_level_executor_api/low_level_executor.py -r
     ```
     Then you are able to run sequentially: 
     ```
@@ -16,11 +19,11 @@
     ```
     place 11573_3 11573_2
     ```
-    In case we want to place an object on top of another (second layer), just add `True` at the end:
+    In case we want to place an object on top of another (second layer), just add `1` at the end:
     ```
-    place 11573_3 True
+    place 11573_3 1
     or
-    place 11573_3 11573_2 True
+    place 11573_3 11573_2 1
     ```
 
     ![Pick and place](img/pick_place.gif)
