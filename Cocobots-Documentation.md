@@ -1,7 +1,6 @@
 # Additional COCOBOTs Documentation
 
 ## **Hardware**
-<br> 
 
 ### **3D Printed Objects**
 
@@ -13,12 +12,33 @@ Requirements:
 - The range of UR3e is 50cm. Thus, the objects must be designed small enough to be place both the source and target board within reach of the robot, but with big enough surface to make them graspable.
     - The stem of the screws was designed smaller, for smaller holes of the board, plate, washers and nuts, to bring down their total size. The head of the screws was designed big enough for grasping.
 <br> 
-<br> 
+
+The final design of the objects can be found in the [ccbts_objects](https://github.com/ccbts/088_ccbts_objects) repository. The repository is divided in three folders: **CAD**, **STL** and **imgs**.
+
+**CAD** folder contains the CAD files of all the objects, in a `.sldprt` (Solidworks) format. [FreeCAD](https://www.freecadweb.org/) is an open source 3d design editor, to create new CAD files, however it cannot edit .sldprt files.
+
+**STL** file contains two subfolders. The **3DPrints** subfolder contains the `.stl` files for 3D Printing, while the **Webots** subfolder contains the `.stl` files to be used for Webots. The differences between the two types of STL, are that 3DPrints STL files are designed on the `mm` metric unit, while for Webots in `m`. Also, the export to stl for 3D printing, needs higher resolution (number of triangles) than Webots for higher printing accuracy, and for lower CPU needs of Webots.
+
+In the **imgs** folder, there are some images of the designed objects.
+
+<details>
+
+<summary>
+<b>Make a new 3D-Printing Order</b>
+</summary>
+
+To place a new order for 3D printed parts, follow these steps:
+1) Navigate to the [CraftCloud website](https://craftcloud3d.com/upload)
+1) Upload the desired `stl` objects locates in the [3DPrints](https://github.com/ccbts/088_ccbts_objects/tree/master/STL/3DPrints) folder, in a `mm` format.
+1) Choose **PLA** with **Standard** finishing, and the desired color.
+1) Choose the most suitable shipping option.
+
+</details>
+
 
 ### **Universal Robot arm (UR3e)**
 
 - Potsdam owns a **UR3e**, with reach 50cm, and Synergeticon a **UR5e** with reach 85cm.
-<br> 
 <br> 
 
 ### **VGC10 Vacuum Gripper**
@@ -29,10 +49,8 @@ Requirements:
 - With this grip, a pressure of **10inHg** seems to be the lowest possible for a firm grip. Make it **15inHg** for assurance.
 - **Smooth surface** is preferable
 <br> 
-<br> 
 
 ## **Software**
-<br> 
 
 ### **Requirements**
 
@@ -69,10 +87,18 @@ Requirements:
 
 <br> 
 
-### **ROS**
-<br> 
 
-#### **Why ROS**
+### **ROS**
+
+<details>
+
+<summary>
+<b> Why ROS </b>
+</summary>
+
+
+
+
 - COCOBOTs is a complex project, incorporating data from various sensors and actuators. These data, undergo through further consuming processing like computer vision, natural language processing, optimization control or sampling-based algorithms (RRT, PRM etc). The pro- and post-processing increases the latency, with the risk of dropping data and not achieving real-time. ROS ensures the real-time behavior of the project, without dropping important information.
 - ROS easily integrates with existing software to bring its tools to the problem.
 - It is language-agnostic (C++, Python)
@@ -80,19 +106,28 @@ Requirements:
 - Strong industry and academic research support
 - Existing packages for most of the tasks (robotic arm manipulation, object detection, visualization etc)
 - It has or integrates well, with great simulation/visualization tools (Rviz, Webots etc)
-<br> 
+</details>
 <br> 
 
-#### **Benefits of ROS2 rather than ROS1:**
+<details>
+
+<summary>
+<b> Benefits of ROS2 rather than ROS1 </b>
+</summary>
 
 - Improved security (Tunable Data Distribution Service (DDS) middleware)
 - Improved communication between nodes
 - Nodes (Less internal data transfer, Decreased latency)
 - There is [ROS on Windows](https://ms-iot.github.io/ROSOnWindows/GettingStarted/SetupRos2.html)
-<br> 
+</details>
+
 <br> 
 
-#### **ROS dependencies:**
+<details>
+
+<summary>
+<b> ROS dependencies </b>
+</summary>
 
 - [UR ROS2 driver](https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver)
 - [UR ROS2 description](https://github.com/UniversalRobots/Universal_Robots_ROS2_Description)
@@ -103,16 +138,26 @@ Requirements:
 - SMACH:
   - [Smach](https://github.com/DeepX-inc/executive_smach)
   - [Smach visualization](https://github.com/DeepX-inc/executive_smach_visualization)
-<br> 
+
+</details>
+
 <br> 
 
-#### **Useful ROS2 tutorials and repositories**
+<details>
+
+<summary>
+<b> Useful ROS2 tutorials and repositories </b>
+</summary>
+
 
 - [Webots ROS2 Tutorials](https://github.com/cyberbotics/webots_ros2/wiki/Tutorials)
 - [ROS Industrial Training](https://industrial-training-master.readthedocs.io/en/foxy/index.html)
 - [MoveIt Pick and Place Example](https://roboticscasual.com/ros-tutorial-pick-and-place-task-with-the-moveit-c-interface/) 
 - [MoveIt with camera](https://roboticscasual.com/ros-tutorial-how-to-use-opencv-in-a-robot-pick-and-place-task-for-computer-vision/)
 - [Setting-up a Robot Simulation](https://docs.ros.org/en/foxy/Tutorials/Advanced/Simulators/Webots.html)
+</details>
+
+
 <br> 
 <br> 
 
@@ -128,15 +173,26 @@ For the VGC10 gripper there were not Webots drivers by the time of development, 
 <br> 
 <br> 
 
-#### **Webots ROS2 Controller**
+<details>
+
+<summary>
+<b> Webots ROS2 Controller </b>
+</summary>
+
 
 The controller is the node that controls the behavior of any robot in a Webots simulation. It must be located under the subfolder with the same name as the project folder, in this case `ccbts_webots`. Each robot must have only one controller, thus only **one ROS node**. All the required capabilities must be below the same controller node. 
 
 Also, for the controller to work, the `URDF` and `proto` of the robot must have the same robot name. 
-<br> 
+</details>
+
 <br> 
 
-#### **Examples of Webots Controllers:**
+<details>
+
+<summary>
+<b> Examples of Webots Controllers </b>
+</summary>
+
 
 * [CAIRO Racer](https://github.com/DavidKopalaCU/CAIRO-Racer/blob/dd9a56cffe15730fb5bbf3047b0b37f01283abf4/deepracer_ws/src/webots_ros2_utils/webots_ros2_utils/ros2_supervisor.py)
 * [Memristor Eurobot Platform](https://github.com/memristor/mep3/tree/9b43388ba7ec8db08370a01120aa3606ffd28545/mep3_simulation)
@@ -144,6 +200,7 @@ Also, for the controller to work, the `URDF` and `proto` of the robot must have 
 * [Wolfgang-OP robot](https://github.com/bit-bots/wolfgang_robot/tree/a4bc757580f441552098e42198e72e4f5c60346a/wolfgang_webots_sim)
 * [Soccerbot](https://github.com/utra-robosoccer/soccerbot/tree/4bff2f58ba2c9e5bc281e3d43e48fc150a3db9ad/soccer_webots)
 * [Simple Webots project](https://github.com/09ubberboy90/simple_webot_ros2/tree/149627e4e17c1c15d82ea058dfb6800d3536c0e9/webots_driver)
+</details>
 
 <br> 
 
@@ -190,7 +247,6 @@ ros2 service call /dashboard_client/stop std_srvs/srv/Trigger {}
 <br> 
 <br> 
 
-
 ### **VGC10 Gripper**
 <br> 
 
@@ -199,14 +255,25 @@ A manual for the use of the VGC10 gripper can be downloaded [here](https://onrob
 The VGC10 gripper by the time of development, did not have support for ROS. To work around this problem, we used the `URDF` and `STL` description of the [onrobot_vgc10_visualization](https://github.com/Osaka-University-Harada-Laboratory/onrobot/tree/main/onrobot_vgc10_visualization) package for visualization, and controlled it independently for Webots and for the real robot. [This URDF](https://github.com/zeidk/mobile_manipulation_809e/blob/2a71271e0af6afffce6faf44852527f1e968cc48/rbkairos_common/rbkairos_description/robots/versions/rbkairos_ur10_vgc10.urdf.xacro) was also used as a reference to visually attach the VGC10 on the UR, ensuring there are no collisions between the two parts, when calculating a trajectory.
 <br> 
 
-#### **Webots**
+<details>
+
+<summary>
+<b> Simulated VGC10 Gripper (Webots) </b>
+</summary>
+
 
 To simulate the suction gripping behavior in Webots, a [Connector](https://cyberbotics.com/doc/reference/connector) Webots node was used. Connector nodes are used to simulate mechanical docking systems, or any other type of device, that can dynamically create a physical link (or connection) with another device of the same type. This is useful, for example, to allow some object equipped with a "passive" connector to be grasped by a robotic gripper equipped with a corresponding active connector. Thus, an active connector was attached in the end-effector of the UR robot (VGC10 gripper), and a passive connector on each pick and place object.
 
 * Example of Vacuum gripper driver
     *   [Mep3 Simulation](https://github.com/memristor/mep3/blob/9b43388ba7ec8db08370a01120aa3606ffd28545/mep3_simulation/mep3_simulation/webots_vacuum_pump_driver.py)
 
-#### **Real VGC10 Gripper**
+</details>
+
+<details>
+
+<summary>
+<b> Real VGC10 Gripper </b>
+</summary>
 
 There are three ways to control the VGC10 gripper, mounted on a UR:
 * Local: Through the **URCaps**.
@@ -217,6 +284,9 @@ There are three ways to control the VGC10 gripper, mounted on a UR:
     * Via the **dashboard_client** of UR ROS drivers, given that the desired programs (grip.urp, release.urp) are already saved in the teach pendant. Follow [these guidelines](https://github.com/ccbts/084_ccbts_utils/wiki/Real-UR) to control via ROS.
 
 The VGC10 drivers were re-designed for [ROS2](https://github.com/alexandrosnic/vgc10_ros2_drivers), based on [this ROS1 package](https://github.com/Osaka-University-Harada-Laboratory/onrobot) for future reference.
+
+</details>
+
 <br> 
 <br> 
 
@@ -233,27 +303,57 @@ The COCOBOTs project consists of the following custom repositories:
 * [088_ccbts_objects](https://github.com/ccbts/088_ccbts_objects)
 * [085_ccbts_env](https://github.com/ccbts/085_ccbts_env)
 
-#### **084_ccbts_utils**
+<details>
+
+<summary>
+<b> 084_ccbts_utils </b>
+</summary>
+
 
 This repository contains all the required tools needed for the project. It's build on top of a ROS2 - Webots container, and it's installed with `make`. It also installs all the required repositories and packages and builds the workspace. It has all the important documentation to run and maintain the project.
+</details>
 
-#### **093_ccbts_api**
+<details>
+
+<summary>
+<b> 093_ccbts_api </b>
+</summary>
+
 
 This repository contains all the API subpackages to bridge ROS with external sources such as Python. In particular, it contains the `ccbts_api`, `ccbts_api_msgs`, `ccbts_api_py`, `ccbts_cv`, `ccbts_moveit_config`, `ccbts_state_machines` and `low_level_executor_api` packages, whose functionality is described below. These packages are installed automatically, following the installation guide.
+</details>
 
-#### **092_ccbts_bringup**
+<details>
+
+<summary>
+<b> 092_ccbts_bringup </b>
+</summary>
+
 
 This repository contains the launch files for the real or fake-hardware robot. Its functionality is described below. It's installed automatically, following the installation guide.
+</details>
 
-#### **088_ccbts_objects**
+<details>
+
+<summary>
+<b> 088_ccbts_objects </b>
+</summary>
+
 
 This repository contains all the data needed for the objects used for pick and place. <br />
 The `CAD` folder contains the `CAD` files, in a `.slprt` format (Solidworks) for editing. <br />
 The `STL` folder contains the `3DPrints` folder with `.stl` files used to 3D print the objects, and the `Webots` folder with the `.stl` files specific for Webots. Please note, that the `.stl` files contained in each folder are different, and specifically parametrized for the application (3D print and Webots) thus shouldn't be merged.
+</details>
 
-#### **085_ccbts_env**
+<details>
+
+<summary>
+<b> 085_ccbts_env </b>
+</summary>
+
 
 Last, the `085_ccbts_env` is the repository for the Webots simulation. Its functionality is described below. It's installed automatically, following the installation guide.
+</details>
 
 <br> 
 <br> 
@@ -383,6 +483,16 @@ The usage of each package is described below:
 * **vgc10_driver**
 
     `vgc10_driver` contains packages for the description of the UR with the VGC10 vacuum gripper and the drivers for the gripper.
+
+
+## Challenges
+
+The future challenges of the COCOBOTs project, that may need to be addressed are:
+* How does the robot knows the position of the user? It must be able to recognise and track the user.
+* Introduction of a `confidence` value for the object detection module. The confidence metric can be then used to evaluate the accuracy of a pick and place task. 
+    * Is the grasped object, the object that the user really wants? 
+    * Did the robotic arm grasped the object from its center position? What if the object’s position is eventually wrong? How does the robot knows?
+    * Report if there is no high confidence for an object.
 
 
 
